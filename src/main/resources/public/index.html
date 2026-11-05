@@ -505,9 +505,10 @@
             <span class="contact-icon">🌐</span>
             <a href="https://g.dev/oxy-one" target="_blank" class="contact-link">g.dev/oxy-one</a>
         </div>
+        <!-- TÉLÉPHONE DYNAMIQUE CLIQUABLE -->
         <div class="contact-item">
             <span class="contact-icon">📞</span>
-            <span>+213 7 82 09 02 81</span>
+            <a href="tel:+213782090281" class="contact-link">+213 7 82 09 02 81</a>
         </div>
         
         <!-- BOUTON DÉMO VIDÉO DIRECTE -->
@@ -718,7 +719,15 @@
 
     function takeSpacePhoto() {
         renderer.render(scene, camera);
-        alert("📸 Photo de l'espace 3D capturée avec succès !\n\n⭐ [VERSION PREMIUM] :\nL'exportation en haute résolution (HD/4K) et la sauvegarde illimitée sont réservées à la Version Premium.\n\nContactez le développeur Benhamamouch Othman pour activer votre accès Premium.");
+        const dataURL = renderer.domElement.toDataURL('image/png');
+        
+        // Création d'un lien de téléchargement dynamique de la capture 3D
+        const link = document.createElement('a');
+        link.download = 'OxyONE_3D_Capture.png';
+        link.href = dataURL;
+        link.click();
+
+        alert("📸 Photo de l'espace 3D capturée et téléchargée avec succès !\n\n⭐ [VERSION PREMIUM] :\nL'exportation en haute résolution (HD/4K) et la sauvegarde illimitée sur le Cloud sont réservées à la Version Premium.\n\nContactez le développeur Benhamamouch Othman au +213 7 82 09 02 81 pour activer votre accès Premium.");
     }
 
     function move(direction) {
@@ -747,7 +756,7 @@
         else if (cat === "fruits_legumes") { document.getElementById('tp').value = 6; document.getElementById('tn').value = 0; }
         else if (cat === "produits_laitiers") { document.getElementById('tp').value = 4; document.getElementById('tn').value = 0; }
         else if (cat === "poissons") { document.getElementById('tp').value = 1; document.getElementById('tn').value = 0; }
-        else if (cat === "congele") { document.getElementById('tp').valueSouhaite = 1; document.getElementById('tp').value = 1; document.getElementById('tn').value = -18; }
+        else if (cat === "congele") { document.getElementById('tp').value = 1; document.getElementById('tn').value = -18; }
         calculate();
     }
 
