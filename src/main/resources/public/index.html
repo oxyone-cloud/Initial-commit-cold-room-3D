@@ -26,261 +26,82 @@
             overflow: hidden; 
         }
 
-        /* ÉCRAN D'ACCUEIL INITIAL (STYLE TERMINAL HAUTE SÉCURITÉ) */
+        /* ÉCRAN D'ACCUEIL / SPLASH SCREEN */
         #splash-screen {
             position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, #061816 0%, #020608 100%);
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #060b18;
             z-index: 9999;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            transition: opacity 0.6s ease, visibility 0.6s;
-            font-family: 'Courier New', Courier, monospace;
-            overflow: hidden;
-            user-select: none;
-            text-align: center;
-        }
-
-        #oxy-matrix-bg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.22;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .oxy-top-alert {
-            position: relative;
-            z-index: 2;
-            background: rgba(255, 75, 75, 0.14);
-            border-top: 1px solid rgba(255, 90, 90, 0.45);
-            border-bottom: 1px solid rgba(255, 90, 90, 0.45);
-            color: #ff7b7b;
-            font-size: 0.72em;
-            font-weight: bold;
-            letter-spacing: 3px;
-            padding: 5px 10px;
-            text-shadow: 0 0 8px rgba(255, 80, 80, 0.5);
-        }
-
-        .oxy-term-meta {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            justify-content: space-between;
-            padding: 7px 20px;
-            font-size: 0.74em;
-            color: #4fd1c5;
-            border-bottom: 1px solid rgba(0, 245, 160, 0.15);
-            letter-spacing: 1.5px;
-        }
-
-        .oxy-term-grid {
-            position: relative;
-            z-index: 2;
-            display: grid;
-            grid-template-columns: 250px 1fr 250px;
-            gap: 20px;
-            padding: 14px 24px;
-            flex: 1;
             align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
             overflow-y: auto;
         }
 
-        @media (max-width: 940px) {
-            .oxy-term-grid { grid-template-columns: 1fr; }
-            .oxy-term-side { display: none; }
-        }
-
-        .oxy-term-side {
-            background: rgba(3, 14, 15, 0.78);
-            border: 1px solid rgba(0, 245, 160, 0.22);
-            border-radius: 6px;
-            padding: 14px;
-            height: 80%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: inset 0 0 20px rgba(0, 245, 160, 0.05);
-        }
-
-        .oxy-term-head {
-            color: #00f5a0;
-            font-size: 0.74em;
-            letter-spacing: 2px;
-            border-bottom: 1px solid rgba(0, 245, 160, 0.25);
-            padding-bottom: 6px;
-            margin-bottom: 10px;
-            text-align: left;
+        .splash-title {
+            font-size: 2.2em;
             font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0 0 10px 0;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
         }
 
-        .oxy-mod {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.76em;
-            margin-bottom: 6px;
-            color: #a7f3d0;
-        }
-        .oxy-ok { color: #00f5a0; }
-        .oxy-test { color: #fbbf24; animation: oxyBlink 1s infinite; }
-        .oxy-wait { color: #64748b; }
-
-        .oxy-radar {
-            position: relative;
-            width: 145px;
-            height: 145px;
-            margin: 8px auto 0;
-            border-radius: 50%;
-            border: 1.5px solid rgba(0, 245, 160, 0.45);
-            background:
-                radial-gradient(circle, transparent 30%, rgba(0, 245, 160, 0.15) 31%, transparent 32%),
-                radial-gradient(circle, transparent 60%, rgba(0, 245, 160, 0.15) 61%, transparent 62%),
-                linear-gradient(90deg, transparent 49.5%, rgba(0, 245, 160, 0.25) 50%, transparent 50.5%),
-                linear-gradient(0deg, transparent 49.5%, rgba(0, 245, 160, 0.25) 50%, transparent 50.5%);
-            overflow: hidden;
-        }
-        .oxy-radar-beam {
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, rgba(0, 245, 160, 0.45) 0deg, transparent 75deg);
-            animation: spin 3.5s linear infinite;
+        .splash-subtitle {
+            font-size: 1.1em;
+            color: #9ca3af;
+            margin: 0 0 20px 0;
+            font-weight: 500;
         }
 
-        .oxy-term-center {
+        .badge-gratuit {
+            background: #00f0ff;
+            color: #030712;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            margin-bottom: 25px;
+        }
+
+        /* BOUTON FLOCON DE NEIGE ANIMÉ */
+        .snowflake-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            padding: 0;
+            margin: 0 0 20px 0;
             display: flex;
             flex-direction: column;
             align-items: center;
+            transition: transform 0.2s;
         }
 
-        .oxy-sub-tag {
-            color: #00f5a0;
-            font-size: 0.78em;
-            letter-spacing: 2.5px;
-            margin-bottom: 8px;
+        .snowflake-icon {
+            font-size: 70px;
+            color: #00f0ff;
+            animation: pulse 2s infinite ease-in-out, spin 20s infinite linear;
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6));
         }
 
-        .oxy-main-access {
-            font-family: 'Segoe UI', sans-serif;
-            font-size: clamp(2.3em, 4.8vw, 4em);
-            font-weight: 900;
-            line-height: 1.02;
-            margin: 0;
-            letter-spacing: 2px;
-            color: #ffffff;
-            text-shadow: 0 0 24px rgba(0, 245, 160, 0.55);
-        }
-        .oxy-main-access span {
-            display: block;
-            color: #00f5a0;
-            text-shadow: 0 0 30px rgba(0, 245, 160, 0.8);
-        }
-
-        .oxy-desc {
-            color: #94a3b8;
-            font-size: 0.84em;
-            max-width: 460px;
-            margin: 12px 0;
-            line-height: 1.4;
-        }
-
-        .oxy-code-box {
-            background: rgba(0, 245, 160, 0.08);
-            border: 1px solid rgba(0, 245, 160, 0.4);
-            padding: 7px 20px;
-            border-radius: 4px;
-            color: #00f5a0;
-            font-size: 1em;
-            letter-spacing: 3px;
-            margin-bottom: 13px;
-            box-shadow: 0 0 15px rgba(0, 245, 160, 0.15);
-        }
-
-        .oxy-prog-wrap {
-            width: 100%;
-            max-width: 400px;
-            margin-bottom: 15px;
-        }
-        .oxy-prog-bar {
-            height: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
-            overflow: hidden;
-            margin-bottom: 5px;
-        }
-        .oxy-prog-fill {
-            height: 100%;
-            width: 19%;
-            background: linear-gradient(90deg, #00d4ff, #00f5a0);
-            box-shadow: 0 0 12px #00f5a0;
-            transition: width 0.25s ease;
-        }
-        .oxy-prog-txt {
-            font-size: 0.76em;
-            color: #6ee7b7;
-        }
-
-        .oxy-btns {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .oxy-btn-go, .oxy-btn-skip {
-            width: auto;
-            margin-top: 0;
-            padding: 11px 22px;
-            font-family: 'Courier New', monospace;
-            border-radius: 4px;
-            font-size: 0.82em;
+        .snowflake-txt {
+            margin-top: 15px;
+            color: #9ca3af;
+            font-size: 0.95em;
             letter-spacing: 1px;
-        }
-        .oxy-btn-go {
-            background: rgba(0, 245, 160, 0.18);
-            border: 1.5px solid #00f5a0;
-            color: #00f5a0;
-            box-shadow: 0 0 16px rgba(0, 245, 160, 0.28);
-        }
-        .oxy-btn-go:hover {
-            background: #00f5a0;
-            color: #030712;
-            box-shadow: 0 0 26px #00f5a0;
-        }
-        .oxy-btn-skip {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid #475569;
-            color: #cbd5e1;
-        }
-        .oxy-btn-skip:hover {
-            border-color: #00f0ff;
-            color: #ffffff;
-            box-shadow: none;
-        }
-
-        .oxy-tip {
-            font-size: 0.74em;
-            color: #64748b;
-            margin: 10px 0 14px;
-        }
-        .oxy-tip kbd {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid #475569;
-            padding: 2px 6px;
-            border-radius: 3px;
-            color: #e2e8f0;
-        }
-
-        .oxy-hex {
-            font-size: 0.67em;
-            line-height: 1.45;
-            color: #34d399;
-            text-align: left;
-            overflow: hidden;
-            height: 145px;
+            font-weight: 600;
+            animation: pulse-text 2s infinite ease-in-out;
         }
 
         /* CONTENEUR DES BADGES */
@@ -290,7 +111,7 @@
             justify-content: center;
             gap: 15px;
             flex-wrap: wrap;
-            margin-top: 4px;
+            margin-top: 10px;
         }
 
         .startup-splash-container, .github-splash-container, .ph-splash-container {
@@ -310,10 +131,10 @@
             align-items: center;
             gap: 10px;
             background: rgba(15, 23, 42, 0.9);
-            padding: 8px 13px;
+            padding: 10px 14px;
             border-radius: 8px;
             text-decoration: none;
-            height: 56px;
+            height: 65px;
             box-sizing: border-box;
         }
         .startup-badge-card {
@@ -321,15 +142,15 @@
             box-shadow: 0 0 15px rgba(255, 153, 0, 0.3);
         }
         .github-badge-card {
-            border: 1.5px solid #00f5a0;
-            box-shadow: 0 0 15px rgba(0, 245, 160, 0.2);
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
         }
         .ph-badge-card {
             border: 1.5px solid #DA552F;
             box-shadow: 0 0 15px rgba(218, 85, 47, 0.3);
         }
         .badge-info-title {
-            font-size: 0.68em;
+            font-size: 0.7em;
             color: #9ca3af;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -337,18 +158,23 @@
             text-align: left;
         }
         .badge-info-user {
-            font-size: 0.82em;
+            font-size: 0.85em;
             font-weight: bold;
             text-align: left;
         }
 
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 25px rgba(0, 240, 255, 0.9)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6)); }
+        }
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        @keyframes oxyBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.25; }
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; color: #ffffff; }
         }
 
         /* PANNEAU DE CONTRÔLE GAUCHE */
@@ -587,112 +413,59 @@
 </head>
 <body>
 
-<!-- ÉCRAN D'ACCUEIL INITIAL (STYLE TERMINAL HAUTE SÉCURITÉ) -->
+<!-- ÉCRAN D'ACCUEIL INTERACTIF (SPLASH SCREEN) -->
 <div id="splash-screen">
-    <canvas id="oxy-matrix-bg"></canvas>
+    <h1 class="splash-title">Welcome</h1>
+    <div class="splash-subtitle">OxyONE Live 3D</div>
+    <div class="badge-gratuit">APPLICATION 100% GRATUITE</div>
+    
+    <button class="snowflake-btn" onclick="enterApplication()">
+        <div class="snowflake-icon">❄</div>
+        <div class="snowflake-txt">TOUCHER LE FLOCON POUR ACCÉDER</div>
+    </button>
 
-    <div class="oxy-top-alert">TRÈS SECRET &nbsp;•&nbsp; NIVEAU 5 &nbsp;•&nbsp; ACCÈS RESTREINT</div>
-    <div class="oxy-term-meta">
-        <span>RÉF. OXYONE-3D-69W</span>
-        <span>TERMINAL TX-20</span>
-        <span id="oxy-term-time">14:18:00</span>
-    </div>
-
-    <div class="oxy-term-grid">
-        <div class="oxy-term-side">
-            <div>
-                <div class="oxy-term-head">MODULES DU NOYAU</div>
-                <div class="oxy-mod"><span>Noyau central</span><strong class="oxy-ok">OK</strong></div>
-                <div class="oxy-mod"><span>Moteur 3D</span><strong class="oxy-ok">OK</strong></div>
-                <div class="oxy-mod"><span>69 Wilayas</span><strong class="oxy-test" id="oxy-m-wilayas">Test...</strong></div>
-                <div class="oxy-mod"><span>Capteurs froid</span><strong class="oxy-wait" id="oxy-m-capteurs">En attente</strong></div>
-                <div class="oxy-mod"><span>Opérateur</span><strong class="oxy-wait" id="oxy-m-op">En attente</strong></div>
-            </div>
-            <div>
-                <div class="oxy-term-head">BALAYAGE</div>
-                <div class="oxy-radar"><div class="oxy-radar-beam"></div></div>
-            </div>
-        </div>
-
-        <div class="oxy-term-center">
-            <div class="oxy-sub-tag">OXYONE LIVE 3D &nbsp;•&nbsp; SÉQUENCE D'AMORÇAGE &nbsp;•&nbsp; 100% GRATUIT</div>
-            <h1 class="oxy-main-access">ACCÈS<span>EN COURS</span></h1>
-            <p class="oxy-desc">Le système vérifie son intégrité avant d'ouvrir le dossier 3D. Chaque module doit répondre.</p>
-
-            <div class="oxy-code-box" id="oxy-code-stream">1=\11/#/0#*█</div>
-
-            <div class="oxy-prog-wrap">
-                <div class="oxy-prog-bar"><div class="oxy-prog-fill" id="oxy-prog-fill"></div></div>
-                <div class="oxy-prog-txt"><span id="oxy-prog-pct">19</span> % &nbsp;•&nbsp; Déchiffrement du canal</div>
-            </div>
-
-            <div class="oxy-btns">
-                <button class="oxy-btn-go" onclick="enterApplication()">DEMANDER L'ACCÈS</button>
-                <button class="oxy-btn-skip" onclick="enterApplication()">COURT-CIRCUITER</button>
-            </div>
-            <div class="oxy-tip">Astuce : <kbd>Entrée</kbd> ou clic pour entrer dans l'application</div>
-
-            <!-- CONTENEUR DES BADGES -->
-            <div class="badges-container">
-                <!-- 1. BADGE ALGERIA STARTUP MAP -->
-                <div class="startup-splash-container">
-                    <a href="https://startup.dz/algeriastartupmap/" target="_blank" rel="noopener noreferrer" class="startup-badge-card">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#ff9900" stroke="#ffffff" stroke-width="1"/>
-                        </svg>
-                        <div class="startup-badge-info">
-                            <div class="badge-info-title">Startup Map</div>
-                            <div class="badge-info-user" style="color: #ff9900;">Algeria Map</div>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- 2. BADGE GITHUB -->
-                <div class="github-splash-container">
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-badge-card">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="#ffffff"/>
-                        </svg>
-                        <div class="github-badge-info">
-                            <div class="badge-info-title">Source Code</div>
-                            <div class="badge-info-user" style="color: #00f5a0;">GitHub Repository</div>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- 3. BADGE PRODUCT HUNT -->
-                <div class="ph-splash-container">
-                    <a href="https://www.producthunt.com/" target="_blank" rel="noopener noreferrer" class="ph-badge-card">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM15.5 11H13v2.5h2.5a1.25 1.25 0 000-2.5z" fill="#DA552F"/>
-                            <path d="M12 7H9v10h2.5v-3.5H13c2.209 0 4-1.791 4-4s-1.791-2.5-4-2.5zm1 5h-1.5V9.5H13c.828 0 1.5.672 1.5 1.5s-.672 1.5-1.5 1.5z" fill="#FFFFFF"/>
-                        </svg>
-                        <div class="ph-badge-info">
-                            <div class="badge-info-title">Featured on</div>
-                            <div class="badge-info-user" style="color: #DA552F;">Product Hunt</div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="oxy-term-side">
-            <div>
-                <div class="oxy-term-head">TÉLÉMÉTRIE</div>
-                <div class="oxy-mod"><span>Débit</span><strong class="oxy-ok">970 Mb/s</strong></div>
-                <svg width="100%" height="34" viewBox="0 0 200 34" style="margin:4px 0 8px;">
-                    <polyline fill="none" stroke="#00f5a0" stroke-width="2" points="0,25 35,20 70,22 105,10 140,18 170,8 200,5"/>
+    <!-- CONTENEUR DES BADGES -->
+    <div class="badges-container">
+        <!-- 1. BADGE ALGERIA STARTUP MAP -->
+        <div class="startup-splash-container">
+            <a href="https://startup.dz/algeriastartupmap/" target="_blank" rel="noopener noreferrer" class="startup-badge-card">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#ff9900" stroke="#ffffff" stroke-width="1"/>
                 </svg>
-                <div class="oxy-mod"><span>Paquets chiffrés</span><strong class="oxy-ok" id="oxy-pkt">667</strong></div>
-            </div>
-            <div>
-                <div class="oxy-term-head">VIDAGE MÉMOIRE</div>
-                <div class="oxy-hex" id="oxy-hex-dump"></div>
-            </div>
+                <div class="startup-badge-info">
+                    <div class="badge-info-title">Startup Map</div>
+                    <div class="badge-info-user" style="color: #ff9900;">Algeria Map</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 2. BADGE GITHUB -->
+        <div class="github-splash-container">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-badge-card">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="#ffffff"/>
+                </svg>
+                <div class="github-badge-info">
+                    <div class="badge-info-title">Source Code</div>
+                    <div class="badge-info-user" style="color: #ffffff;">GitHub Repository</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 3. BADGE PRODUCT HUNT -->
+        <div class="ph-splash-container">
+            <a href="https://www.producthunt.com/" target="_blank" rel="noopener noreferrer" class="ph-badge-card">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM15.5 11H13v2.5h2.5a1.25 1.25 0 000-2.5z" fill="#DA552F"/>
+                    <path d="M12 7H9v10h2.5v-3.5H13c2.209 0 4-1.791 4-4s-1.791-2.5-4-2.5zm1 5h-1.5V9.5H13c.828 0 1.5.672 1.5 1.5s-.672 1.5-1.5 1.5z" fill="#FFFFFF"/>
+                </svg>
+                <div class="ph-badge-info">
+                    <div class="badge-info-title">Featured on</div>
+                    <div class="badge-info-user" style="color: #DA552F;">Product Hunt</div>
+                </div>
+            </a>
         </div>
     </div>
-
-    <div class="oxy-top-alert">DOSSIER OXYONE 3D &nbsp;•&nbsp; NE PAS DIFFUSER</div>
 </div>
 
 <aside id="clock-panel">
@@ -853,76 +626,6 @@
 </nav>
 
 <script>
-    /* ANIMATION DE L'ÉCRAN D'ACCUEIL INITIAL */
-    (function initOxySplash() {
-        const c = document.getElementById('oxy-matrix-bg');
-        if (!c) return;
-        const ctx = c.getContext('2d');
-        c.width = window.innerWidth;
-        c.height = window.innerHeight;
-        const drops = Array(Math.floor(c.width / 18)).fill(1);
-
-        const mInt = setInterval(() => {
-            const s = document.getElementById('splash-screen');
-            if (!s || s.style.visibility === 'hidden') return clearInterval(mInt);
-            ctx.fillStyle = 'rgba(2, 6, 8, 0.12)';
-            ctx.fillRect(0, 0, c.width, c.height);
-            ctx.fillStyle = '#00f5a0';
-            ctx.font = '14px monospace';
-            drops.forEach((y, i) => {
-                ctx.fillText(Math.random() > 0.5 ? '1' : '0', i * 18, y * 18);
-                if (y * 18 > c.height && Math.random() > 0.975) drops[i] = 0;
-                drops[i]++;
-            });
-        }, 55);
-
-        let pct = 19;
-        const codes = ['1=\\11/#/0#*', '9X#\\04//A1*', '0F=\\88/#/1#'];
-        const pInt = setInterval(() => {
-            if (pct < 100) {
-                pct = Math.min(100, pct + Math.floor(Math.random() * 8) + 4);
-                document.getElementById('oxy-prog-pct').innerText = pct;
-                document.getElementById('oxy-prog-fill').style.width = pct + '%';
-                document.getElementById('oxy-code-stream').innerText = codes[pct % codes.length] + '█';
-                document.getElementById('oxy-pkt').innerText = 667 + pct * 3;
-            }
-            if (pct >= 50) {
-                const mw = document.getElementById('oxy-m-wilayas');
-                mw.innerText = 'OK'; mw.className = 'oxy-ok';
-                const mc = document.getElementById('oxy-m-capteurs');
-                mc.innerText = 'OK'; mc.className = 'oxy-ok';
-            }
-            if (pct === 100) {
-                const mo = document.getElementById('oxy-m-op');
-                mo.innerText = 'PRÊT'; mo.className = 'oxy-ok';
-                document.getElementById('oxy-code-stream').innerText = 'SYSTÈME PRÊT';
-                clearInterval(pInt);
-            }
-        }, 280);
-
-        const hex = document.getElementById('oxy-hex-dump');
-        setInterval(() => {
-            const t = document.getElementById('oxy-term-time');
-            if (t) t.innerText = new Date().toTimeString().split(' ')[0];
-            if (hex) {
-                let out = '';
-                for (let r = 0; r < 9; r++) {
-                    const a = (0x008028 + r * 8).toString(16).padStart(6, '0').toUpperCase();
-                    const b = Array.from({ length: 5 }, () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0').toUpperCase()).join(' ');
-                    out += `${a} ${b}<br>`;
-                }
-                hex.innerHTML = out;
-            }
-        }, 450);
-
-        window.addEventListener('keydown', (e) => {
-            const s = document.getElementById('splash-screen');
-            if (e.key === 'Enter' && s && s.style.visibility !== 'hidden') {
-                enterApplication();
-            }
-        });
-    })();
-
     function updateClock() {
         const now = new Date();
         const hours = String(now.getHours()).padStart(2, '0');
@@ -1058,15 +761,26 @@
         flashChamberLight();
     }
 
-    function onCategoryChange() {
+  function onCategoryChange() {
         const cat = document.getElementById('category-select').value;
-        if (cat === "viande_rouge") { document.getElementById('tp').value = 1; document.getElementById('tn').value = 0; }
-        else if (cat === "viande_blanche") { document.getElementById('tp').value = 2; document.getElementById('tn').value = 0; }
-        else if (cat === "fruits_legumes") { document.getElementById('tp').value = 6; document.getElementById('tn').value = 0; }
-        else if (cat === "produits_laitiers") { document.getElementById('tp').value = 4; document.getElementById('tn').value = 0; }
-        else if (cat === "poissons") { document.getElementById('tp').value = 1; document.getElementById('tn').value = 0; }
-        else if (cat === "congele") { document.getElementById('tp').value = 1; document.getElementById('tn').value = -20; }
+        const tp = document.getElementById('tp');
+        const tn = document.getElementById('tn');
+
+        if (cat === "viande_rouge") {
+            tp.value = 1; tn.value = 0;
+        } else if (cat === "viande_blanche") {
+            tp.value = 2; tn.value = 0;
+        } else if (cat === "fruits_legumes") {
+            tp.value = 6; tn.value = 0;
+        } else if (cat === "produits_laitiers") {
+            tp.value = 4; tn.value = 0;
+        } else if (cat === "poissons") {
+            tp.value = 1; tn.value = 0;
+        } else if (cat === "congele") {
+            tp.value = 1; tn.value = -20;
+        }
         calculate();
+        flashChamberLight();
     }
 
     function calculate() {
@@ -1076,28 +790,33 @@
         const rooms = parseInt(document.getElementById('rooms-select').value);
         const tp = parseInt(document.getElementById('tp').value);
         const tn = parseInt(document.getElementById('tn').value);
+        const structType = document.querySelector('input[name="structure-type"]:checked').value;
 
         document.getElementById('v-w').innerText = w.toFixed(1) + 'm';
         document.getElementById('v-h').innerText = h.toFixed(1) + 'm';
         document.getElementById('v-d').innerText = d.toFixed(1) + 'm';
-        document.getElementById('v-tp').innerText = tp + '°C';
+        document.getElementById('v-tp').innerText = '+' + tp + '°C';
         document.getElementById('v-tn').innerText = tn + '°C';
 
-        const volUnit = w * h * d;
-        const surfUnit = 2 * (w * h + w * d + h * d);
-        document.getElementById('total-v').innerText = (volUnit * rooms).toFixed(2);
-        document.getElementById('total-s').innerText = surfUnit.toFixed(2);
+        const volTotal = w * h * d * rooms;
+        const surfUnitaire = 2 * (w * h + w * d + h * d);
+
+        document.getElementById('total-v').innerText = volTotal.toFixed(2);
+        document.getElementById('total-s').innerText = surfUnitaire.toFixed(2);
 
         const tempFrame = document.getElementById('temp-frame');
         const mainT = document.getElementById('main-t');
+
         if (tn < 0) {
             mainT.innerText = tn + '°C';
             tempFrame.style.borderColor = '#3b82f6';
             tempFrame.style.background = 'rgba(0, 15, 45, 0.5)';
+            chamber.material.color.setHex(0x60a5fa);
         } else {
             mainT.innerText = '+' + tp + '°C';
             tempFrame.style.borderColor = '#ff4444';
             tempFrame.style.background = 'rgba(30, 0, 0, 0.4)';
+            chamber.material.color.setHex(structType === 'industrielle' ? 0x999999 : 0xcbd5e1);
         }
 
         group.scale.set(w, h, d);
@@ -1106,4 +825,4 @@
     calculate();
 </script>
 </body>
-</html>
+</html> 
